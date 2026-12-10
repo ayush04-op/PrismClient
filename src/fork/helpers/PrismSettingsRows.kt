@@ -34,13 +34,14 @@ object PrismSettingsRows {
     const val AI = 219
     const val TOOLS = 220
     const val WELCOME = 221
+    const val ANIMATIONS = 223
 
     /** settings section of every Prism row (see ProfileSettingsHelper) */
     @JvmStatic
     fun sectionOf(id: Int): Int = when (id) {
         PRIVACY, RESTRICTED -> 10
         CHATS, CLUTTER, BEHAVIOR, TRANSLATOR, AI, TOOLS -> 11
-        DESIGN, MAIN_SCREEN, INTERFACE -> 14
+        DESIGN, MAIN_SCREEN, INTERFACE, ANIMATIONS -> 14
         PREMIUM -> 2
         PLUGINS, BACKUP, UPDATE, SAFE_MODE -> 15
         DEVELOPER, GITHUB, CREDITS, WELCOME, FONT_CHECK -> 16
@@ -65,6 +66,7 @@ object PrismSettingsRows {
             row(AI, R.drawable.msg_translate, "AI assistant", "Add your OpenRouter or other API key"),
             row(DESIGN, R.drawable.msg_palette, LocaleController.getString(R.string.InuCategoryAppearance), "Fonts, icons, avatars and motion"),
             row(MAIN_SCREEN, R.drawable.msg_home_solar, LocaleController.getString(R.string.InuMainScreen), "Tabs, drawer and chat list layout"),
+            row(ANIMATIONS, R.drawable.msg_palette, "Animations", "Level, stickers, effects and transitions"),
             row(INTERFACE, R.drawable.msg_newphone, LocaleController.getString(R.string.InuIosSettings), "Liquid glass and the input bar"),
             row(PREMIUM, R.drawable.inu_tabler_shield_cancel, LocaleController.getString(R.string.PrismPremium), "Hide gifts, Stars and upsells"),
             // #if PLUGINS
@@ -97,6 +99,7 @@ object PrismSettingsRows {
             DESIGN -> f.presentFragment(AppearanceSettingsActivity())
             MAIN_SCREEN -> f.presentFragment(MainScreenSettingsActivity())
             INTERFACE -> f.presentFragment(IosStyleSettingsActivity())
+            ANIMATIONS -> f.presentFragment(PrismAnimationsActivity())
             PREMIUM -> f.presentFragment(AnnoyancesSettingsActivity(true))
             // #if PLUGINS
             PLUGINS -> f.presentFragment(PluginsActivity())
